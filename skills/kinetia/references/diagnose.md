@@ -18,6 +18,13 @@ Record the trigger, starting state, expected destination and actual result befor
 | A tap or drag on a row opens its page while another row is open | The row's press handler sees the touch before the open row closes, and a long sideways drag inside the row still ends as a press. | Let the first touch only close the open row; claim any clearly sideways move so the press is cancelled. | Open a row, tap another; drag a closed row sideways and release. |
 | Buttons collapse into one line after adding a pressed style | NativeWind v4 drops a function `style` on `Pressable` [K47]. | Keep layout in a static style; put the pressed look on a child. | Open each screen that uses the control and look at it at rest. |
 | The tail of a list feels slow | Each sibling adds an uncapped delay. | Bound the gap using the [stagger budget](physics.md#stagger) or animate a smaller group. | Compare the first start with the last finish on a long list. |
+| A button pulses forever | An opacity or scale loop is set to infinite on a control that is not waiting. | Remove the loop, or keep it only on a loader and say so [K57]. | stylelint `kinetia/infinite-pulse`. |
+| Everything blurs in | Blur is applied on 3 or more components [K57]. | Blur only the one surface that sits behind a dialog. | `tools/slop_check.mjs` count for `blur-everywhere`. |
+| Every card grows on hover | 3 or more `:hover` rules use `scale` [K57]. | Keep a press response on one control. | stylelint `kinetia/hover-scale`. |
+| Two lists stagger in | 2 or more lists delay children with `:nth-child` [K57]. | Stagger one rare reveal, or leave the second list still. | `slop_check.mjs` count for `stagger-spam`. |
+| A utility control bounces | The easing's control point leaves the 0 to 1 range [K57]. | Use the ease-out token, or mark a celebrate with `/* kinetia-allowed: overshoot */`. | stylelint `kinetia/bouncy-utility`. |
+| The same fade repeats | 4 or more blocks share one opacity keyframe [K57]. | Fade the one region that changed. | `slop_check.mjs` count for `uniform-fade-in`. |
+| Static text moves on load | A heading or paragraph has an animation and no state class [K57]. | Leave resting text still. Animate it only when a person opens it. | `slop_check.mjs` count for `motion-on-mount`. |
 
 ## Review protocol
 
@@ -26,3 +33,17 @@ Record the trigger, starting state, expected destination and actual result befor
 3. Resize or rotate during motion. Verify the new bounds, attachment and hit targets. Repeat in RTL.
 4. Enable reduced motion, restart if the runtime reads it at launch [K35], and repeat. Confirm that meaning and controls survive.
 5. Change one cause and replay the same sequence. Save observations separately from hypotheses. Mark missing runs `NOT_TESTED` and report any remaining failure.
+
+## Performance ladder
+
+Use it when motion exists and stutters. Go in order; stop at the first step that explains it, change one thing, then repeat the same recording.
+
+1. **Reproduce on the target build.** Debug builds and dev servers are slower than release; a stutter seen only there is `PARTIAL` evidence.
+2. **Measure, do not feel.** Record the run (L4) or take a performance trace. Note frame intervals against the table in [physics.md](physics.md#frame-intervals).
+3. **Name what animates.** `transform` and `opacity` are cheap; layout and paint properties are not.
+4. **Check the other thread.** During the motion, is JavaScript (or the main thread) busy with a rerender, a layout read or a timer? The animation must not wait for it.
+5. **Cut the work.** Fewer animated items, smaller layers, no blur or large shadows animating, no `will-change` left on.
+6. **Move it off the busy thread.** Compositor properties on web; UI-thread worklets on React Native.
+7. **Repeat the recording** with the same trigger and viewport and compare. A different repro is not evidence.
+
+This ladder is Kinetia's own ordering from general practice; it is not copied from another skill.

@@ -4,6 +4,47 @@ Versions follow [Semantic Versioning](https://semver.org/): a change to the skil
 
 ## [Unreleased]
 
+## 2.0.0
+
+Released 2026-12-25, the first published 2.0. Entries below that call 2.0.0 untagged or CI `NOT_TESTED` describe the state on their day.
+
+### Added
+- Compose, Flutter and Lottie/Rive adapters, four-way token files, taste and slop checks, the recording analyzer and recorders, and the evidence ladder.
+- Tasks 07 to 10. Their model scores are NOT_TESTED until `evals/run_tasks.mjs` is run. Task 06 was scored on 2026-12-09: baseline 5/5, with Kinetia 5/5.
+- Trigger round3 on the current description: validation 1, no sibling activation (32/32). Not re-run after this version bump; the description text did not change.
+
+### Added
+- `tools/slop_check.mjs` checks React Native and Reanimated sources: infinite `withRepeat`, `withSpring` damping under 10, growth from scale 0.
+
+### Fixed
+- CI installs Stylelint and Chromium before the tests that need them, runs on `kinetia-2.0*` pushes and runs all eight test files.
+- `slop_check.mjs` exits 2 with one message for an unreadable input.
+
+### Changed
+- The eval isolation directory can be set with `KINETIA_EVAL_DIR`; recorded local paths and the test device serial are redacted.
+- Day 24: landed contextual ease-in exit token (`--motion-ease-in` / `easeIn` = `cubic-bezier(0.42, 0, 1, 1)`, D-27, K85) across CSS, TS, Kotlin (decimal literals) and Dart; craft rules (`references/craft.md`), craft lint (`kinetia/no-scale-zero`, `kinetia/hover-needs-media`), 12-rule `tools/slop_check.mjs`, `.kinetia/taste.md` validator, 7-cell review format checker, 120 Hz auto-detection in `analyze_recording.mjs`, animation-scale logging in `record_android.sh`, and standalone `ease-in-exit.html` phone recording (exit PASS, enter `still_runs` FAIL at tail). Fresh trigger run on the 698-char description: 32/32 prompts passed (1/3 run sibling leak on `n12`). Tasks 07 and 09 variance runs (3× each): 4/7 and 7/9 vs baseline 3/7 and 6/9. Final audit (`docs/AUDIT_DAY24_FINAL.md`): ignored blind-run `key.json`, removed outside-skill link in `web.md`, marked `PROBE_STACK.md` / `RUBRIC_V2.md` V10 `--stack` as `NOT_IMPLEMENTED`, added K83 and K85 to `sources.md`, and aligned `AGENTS.md` push rule with `CLAUDE.md`. `SKILL.md` body is 1,158 words (limit 1,200). Paid G5 benchmark, native Reanimated exit, real-finger gesture release, reduced-motion/RTL mobile execution, and GitHub CI remain NOT_TESTED.
+- Day 23: the Specify template in `SKILL.md` now includes Intent, Allowed, Profile, Expect and Evidence. With-skill tasks 06–10 were re-run in isolated directories. With Kinetia won 3 of 5, not 4. The trigger re-run produced no score because the agent hit a weekly limit. The Daftar home operation sheet was recorded; the analyzer reported still frames 27–29 and 31–34.
+- Day 22: baseline tasks run in an isolated directory (D-26) so a sibling eval folder cannot supply the skill. Tasks 07–10 prompts no longer list the rubric. With Kinetia won 1 of those 5 tasks (08), not 4. The Daftar phone recording stayed NOT_TESTED: `adb devices` showed only `emulator-5554`.
+- Day 21: Daftar blind run on `kinetia/blind-run-v2` commit `20763c5`. Result PARTIAL. Lint and typecheck passed. L4, reduced-motion execution and RTL execution are NOT_TESTED.
+- Day 20: tasks 01–10 were re-run. Scored questions on 01–05: baseline 12/20, with Kinetia 19/20. Task 06 on the harder rubric: 3/6 and 3/6. Tasks 07–10: 5/5 and 5/5. Dropdown Q2 and the sheet emulator check are NOT_TESTED.
+- Day 19: `references/record.md` records the measured Playwright video-clock offset (source K81). Task 05 was recorded in Chromium; the analyzer reported still frames 5–11 (200–440 ms), and the Filters sheet is on screen at frame 12 (480 ms).
+- Day 18: the recording-analyzer tests use `-fps_mode` when the installed ffmpeg lists it, and `-vsync` otherwise. ffmpeg 9.1 (`-fps_mode`) and a portable ffmpeg 4.4.1 (`-vsync`) both passed 20 tests, 0 failed, 0 skipped.
+
+### Added
+- Day 13 (Kinetia 2.0 phase 0): `CREDITS.md`, `THIRD_PARTY_NOTICES.md` (nothing copied), `docs/RESEARCH_LOG.md`, source rows K56–K64, and a repository check that every research-log credit name is named in `CREDITS.md`. Decisions D-22 and D-23.
+
+### Changed
+- The Implement need table moved from `SKILL.md` into `references/web.md` and `references/mobile.md`. Version stays 1.0.0. After that move the skill body is 1,114 words, above the 1,040 phase target and under the 1,200 repository limit.
+
+### Added
+- Day 14 (Kinetia 2.0 phase 1): taste, slop audit and motion-gap references; warning-level slop lint plus `tools/slop_check.mjs`; fixture `slop-motion.html`; task 06. Intent landing (block I, S1, and the three new Spec Record lines). Body is 1,174 words, above the 1,100 phase target. Trigger label `phase1`: validation 1, no sibling activation. Task 06: baseline 5/5 and with Kinetia 5/5 on the audit rubric.
+
+### Added
+- Day 15 (Kinetia 2.0 phase 2): Compose, Flutter and Lottie/Rive adapters (`references/compose.md`, `flutter.md`, `assets.md`) and `motion-tokens.kt` / `motion-tokens.dart` with the same numbers. Four-way token parity. Decision D-24. Spec Record `Medium`. Description mentions Compose, Flutter, Lottie/Rive and motion audits after round3 (validation 1, no sibling activation, 32/32). Version stays 1.0.0. Body stays 1,174 words.
+
+### Added
+- Day 16 (Kinetia 2.0 phase 3): `analyze_recording.mjs`, `record_web.mjs`, `record_android.sh`, and `references/record.md`. Evidence ladder (block E), Prove pointer (block S3), Spec Record `Expect` / `Evidence` / `Verified` (blocks R3 and R4). Synthetic analyzer tests: 20 passed. No analyzer default was changed. Task 05 on a device or browser is `NOT_TESTED` (no device, Playwright browser not installed). Version stays 1.0.0. Body is 989 words.
+
 ## 1.0.0
 
 First release, 2026-12-04. Includes the work of plan days 4 to 12.

@@ -120,3 +120,42 @@ The first example fades on insertion [K13]. The second uses the optional plugin 
 ## Browser verification
 
 Use Playwright engines [K21] to check the open, closed and rapidly reopened states. Reverse the accordion mid-transition. Compare scroll progress at the start, midpoint and end in both directions. Repeat with reduced motion and with enhancement rules disabled. Record instant closure separately from animated exit.
+
+## Need to tool
+
+The Implement step points here for web. The cells below were moved unchanged from `SKILL.md`.
+
+| Need | Web |
+|---|---|
+| State change, hover, open/close | CSS `transition` (with `@starting-style` for entry) |
+| Enter/exit of mounted elements in React | Motion (`LazyMotion` + `m`) if installed, else CSS |
+| Imperative sequence, timeline | WAAPI, or GSAP if installed |
+| Scroll-linked | `animation-timeline` inside `@supports` |
+| Gesture with release velocity | Motion drag, or Pointer Events + WAAPI |
+
+## Pointer drag and release
+
+- On `pointerdown`, call `setPointerCapture` so the drag continues outside the element. End on `pointerup` and on `pointercancel`; both must settle to a valid state.
+- Set `touch-action` to the axis the browser may keep: `pan-y` for a horizontal drag, `pan-x` for a vertical one, so scrolling across the element still works.
+- Measure release velocity from the last 100 ms of moves, not from the whole drag [own heuristic, unverified].
+- Use the same commit order, fling threshold and edge resistance as [mobile.md](mobile.md#release-thresholds-starting-values), with units converted to pixels per second.
+- Settle with the transition or spring from the current position; never jump.
+
+## Stacks and queues (toasts, chips, list rows)
+
+An item that enters or leaves a stack also moves every sibling. That move is part of the motion and must be animated, from where the siblings are now.
+
+**The defect to avoid.** A toast added at full size with only `opacity` and `transform` transitions takes its space in the first frame, so every sibling jumps by its height. Twelve toasts of about 49 px each jump 588 px at once. In the Phase 1 benchmark all three arms shipped this.
+
+**Rules**
+
+1. Siblings move by FLIP: measure before and after the change, then transition `transform` from the difference to zero. Do not animate the item's height or grid rows in a stack.
+2. An item leaving frees its space at the start of its exit. Fade and gap closing run together, and the whole exit is shorter than the entrance.
+3. **Retarget, never restart.** Adding or dismissing an item while another is moving only changes target values. Do not recreate elements, re-add the entering class, or use `@keyframes`: transitions pick up from the current value, keyframes restart from zero.
+4. **One batch, one frame.** Insert all items of a batch together and stagger with `transition-delay` in whole `--motion-stagger-step` multiples, inside the stagger cap. A visible item is already interactive.
+5. Never queue a visible item. If the stack would pass the viewport, fold the overflow into one "+N" item that appears with the batch.
+6. **Reduced motion.** Space still changes, in one frame; opacity may fade.
+
+**Prove it** by code read (the automated stack probe is `NOT_IMPLEMENTED`): verify that sibling space is animated on add/remove, mid-motion changes retarget without jumping or restarting siblings, remaining items settle within the declared duration plus stagger budget, and reduced motion collapses travel to one frame.
+
+Studies indexed for the notes added after v1.0.0: [K56], [K57], [K58], [K59], [K60], [K61], [K62], [K63], [K64], [K83].

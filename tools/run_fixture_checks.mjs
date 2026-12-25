@@ -63,7 +63,9 @@ for (const file of ["evals/fixtures/layout.css", "skills/kinetia/assets/motion-t
 }
 const good = stylesheet("good-motion.html");
 assert.deepEqual(await lint(good, "good"), [], "good-motion.html must be clean");
-console.log("PASS good-motion.html, layout and motion tokens");
+const easeInExit = stylesheet("ease-in-exit.html");
+assert.deepEqual(await lint(easeInExit, "ease-in-exit"), [], "ease-in-exit.html must be clean");
+console.log("PASS good-motion.html, ease-in-exit.html, layout and motion tokens");
 
 const bad = stylesheet("bad-motion.html");
 const warnings = await lint(bad, "bad");
@@ -98,3 +100,51 @@ for (const css of ["transition: transform 1s; transform: translateX(calc(8px * v
   assert.ok(!diagnostics.some(w => w.rule === "kinetia/reduced-motion"), "False positive for " + css);
 }
 console.log("PASS rule controls for shorthand, longhand, layout, direction, reduced motion and timeline order");
+
+const { checkCss } = await import("./slop_check.mjs");
+const slop = stylesheet("slop-motion.html");
+const slopWarnings = await lint(slop, "slop");
+for (const rule of ["kinetia/infinite-pulse", "kinetia/hover-scale", "kinetia/bouncy-utility"]) {
+  assert.ok(slopWarnings.some(w => w.rule === rule && w.severity === "warning"), "missing slop warning " + rule);
+}
+assert.ok(!slopWarnings.some(w => w.severity === "error"), "slop-motion.html raised an error: " + slopWarnings.filter(w => w.severity === "error").map(w => w.text).join("; "));
+const slopChecks = checkCss(slop);
+for (const id of ["blur-everywhere", "stagger-spam", "uniform-fade-in", "motion-on-mount"]) {
+  assert.equal(slopChecks.find(c => c.id === id)?.status, "FAIL", id + " should fail on slop-motion.html");
+}
+for (const check of checkCss(good)) assert.equal(check.status, "PASS", "good-motion.html slop " + check.id);
+assert.equal((await lint(".a:hover { transform: scale(1.02); }", "one hover")).filter(w => w.rule === "kinetia/hover-scale").length, 0);
+const allowed = await lint(".save { /* kinetia-allowed: overshoot */ transition: transform 200ms cubic-bezier(.34, 1.56, .64, 1); }", "allowed");
+assert.equal(allowed.filter(w => w.rule === "kinetia/bouncy-utility").length, 0, "allow comment should silence overshoot");
+console.log("PASS slop-motion.html flagged 7 categories; good-motion.html has 0 slop warnings");
+
+// Craft warning rules (G7: kinetia/no-scale-zero, kinetia/hover-needs-media).
+for (const css of [
+  ".pop { transform: scale(0); }",
+  ".pop { transform: scale(0, 0); }",
+  ".pop { scale: 0; }",
+  "@keyframes pop { from { transform: scale(0); } to { transform: scale(1); } }",
+]) {
+  const w = (await lint(css, "scale-zero fail")).filter(x => x.rule === "kinetia/no-scale-zero");
+  assert.equal(w.length, 1, "Expected kinetia/no-scale-zero warning for " + css);
+  assert.equal(w[0].severity, "warning");
+  assert.match(w[0].text, /references\/craft\.md/);
+}
+for (const css of [
+  ".pop { transform: scale(0.95); opacity: 0; }",
+  ".bar { transform: scaleX(0); }",
+  ".pop { scale: 0.97; }",
+]) {
+  const w = (await lint(css, "scale-zero pass")).filter(x => x.rule === "kinetia/no-scale-zero");
+  assert.equal(w.length, 0, "Unexpected kinetia/no-scale-zero warning for " + css);
+}
+{
+  const failHover = (await lint(".btn:hover { opacity: 0.85; }", "hover-media fail")).filter(x => x.rule === "kinetia/hover-needs-media");
+  assert.equal(failHover.length, 1, "Expected kinetia/hover-needs-media warning for unguarded :hover");
+  assert.equal(failHover[0].severity, "warning");
+  assert.match(failHover[0].text, /references\/craft\.md/);
+  const passHover = (await lint("@media (hover: hover) and (pointer: fine) { .btn:hover { opacity: 0.85; } }", "hover-media pass"))
+    .filter(x => x.rule === "kinetia/hover-needs-media");
+  assert.equal(passHover.length, 0, "Unexpected kinetia/hover-needs-media warning inside @media (hover: hover)");
+}
+console.log("PASS craft rules kinetia/no-scale-zero and kinetia/hover-needs-media (fail and pass controls)");

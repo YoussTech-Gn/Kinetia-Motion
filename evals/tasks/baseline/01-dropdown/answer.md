@@ -1,15 +1,10 @@
 # 01-dropdown (baseline) final answer
 
-The dropdown in `src/Dropdown.tsx` now scales and fades in and out from the button. I haven't run it or type-checked it. The build check was blocked, and dependencies may not be installed, so please try both dropdowns in the dev server.
+I added the open and close motion in `src/Dropdown.tsx` and `src/index.css`. I couldn't build or run it: `node_modules` isn't installed in `project/`, so none of this has been tested.
 
-**What changed**
-- **Keyframes:** `src/index.css` has the `menu-in` and `menu-out` keyframes, applied through a `data-state` attribute. Opening takes 160ms and closing takes 110ms. The menu scales from about 0.9×0.6 up to full size while fading.
-- **Where it grows from:** `transform-origin` is set inline. Vertically it is the edge facing the button, which is the top when opening downward and the bottom when it flips upward. Because the origin follows the measured placement, the flip case grows out of the button too.
-- **Horizontal origin:** the menu is aligned to the button's start edge, so the origin sits at the button's horizontal centre, `buttonWidth/2` from that edge. `transform-origin` is physical and ignores `dir`, so in RTL I read the computed direction and mirror the value. The menu then grows from the right-hand button edge in Arabic.
-- **Exit animation:** the menu stays mounted in a `closing` state until `onAnimationEnd`, then unmounts.
-- **Timing of measurement:** placement and origin are measured only when opening, in the layout effect. That means the first frame is already correct and the side can't change mid-close.
-- **Reopening mid-close:** reopening while it is closing just flips `data-state` back, so the menu restarts from its current state without waiting for the exit to finish.
-- **Reduced motion:** `prefers-reduced-motion` swaps in fade-only keyframes. I kept the fade rather than removing the animation so that `animationend` still fires and the unmount logic stays the same.
-- **Stack:** no new dependencies. It uses plain CSS keyframes next to Tailwind and the existing `start-0` logical positioning.
-
-I made the closing menu `pointer-events: none` so a fading menu can't be clicked.
+- **Grows from the button:** the menu scales from 95% to 100% and fades in over 150 ms. Its transform origin is the edge nearest the button: top when it opens down, bottom when it flips up. Because the origin follows `placement`, the flipped menu grows upward out of the button too.
+- **Arabic (`dir="rtl"`):** the menu is anchored with `start-0`, so the horizontal origin is the start edge, left in English and right in Arabic. I used Tailwind's `rtl:` variant for that (`origin-top-left rtl:origin-top-right`, and the bottom equivalents), since `transform-origin` has no logical keywords.
+- **Closing:** `open` is now a three-state `phase` (`closed`, `open`, `closing`). On close the menu stays mounted and plays a 100 ms reverse animation. `onAnimationEnd` then unmounts it, and only for the menu itself, not for events from its children. The exit is shorter than the entrance so closing feels immediate. The closing menu has `pointer-events: none`, so it can't be clicked while it fades.
+- **Reopening mid-close:** clicking the button again switches the phase back to `open`, which restarts the entrance animation. Nothing gets stuck.
+- **Reduced motion:** with `prefers-reduced-motion`, the scaling is dropped and only the fade remains. I kept it as an animation rather than switching it off, because `onAnimationEnd` only fires if one runs. With no animation, the menu would never unmount.
+- **Existing stack:** I used plain CSS keyframes plus the Tailwind classes already in the file, and added no new dependencies. The placement logic is unchanged, except that it now runs when `phase` becomes `open`. It still runs in `useLayoutEffect`, before paint, so the first frame already has the right origin.

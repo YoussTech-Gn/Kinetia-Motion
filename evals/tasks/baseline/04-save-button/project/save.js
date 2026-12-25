@@ -8,38 +8,35 @@ function save() {
 const form = document.getElementById("profile");
 const status = document.getElementById("status");
 const button = document.getElementById("save");
-const label = button.querySelector(".label");
 
 const LABELS = { idle: "Save", saving: "Saving…", saved: "Saved", failed: "Try again" };
-let busy = false;
+const RESET_AFTER_MS = 2000;
 let resetTimer;
 
+// CSS reads data-state to animate; the label text is set here so screen readers get it too.
 function setState(state) {
   button.dataset.state = state;
-  label.textContent = LABELS[state];
-  // aria-disabled (not `disabled`) so keyboard focus isn't dropped mid-save
-  button.setAttribute("aria-disabled", String(state === "saving"));
+  button.textContent = LABELS[state];
+  button.setAttribute("aria-disabled", state === "saving");
+}
+
+function showResult(state, message) {
+  setState(state);
+  status.textContent = message;
+  resetTimer = setTimeout(() => setState("idle"), RESET_AFTER_MS);
 }
 
 form.addEventListener("submit", async (event) => {
   event.preventDefault();
-  if (busy) return; // swallows double-clicks / repeated Enter while a save is in flight
-  busy = true;
+  // Ignore double-clicks and Enter while a save is in flight.
+  if (button.dataset.state === "saving") return;
   clearTimeout(resetTimer);
   status.textContent = "";
   setState("saving");
   try {
     await save();
-    setState("saved");
-    status.textContent = "Saved";
-    resetTimer = setTimeout(() => setState("idle"), 2000);
+    showResult("saved", "Saved");
   } catch (e) {
-    setState("failed");
-    status.textContent = "Could not save. Try again.";
-    // stays in "failed" until the user retries; the label already says what to do
-  } finally {
-    busy = false;
+    showResult("failed", "Could not save. Try again.");
   }
 });
-
-setState("idle");

@@ -39,6 +39,26 @@ For direct manipulation use Gesture Handler and a shared value. Follow the insta
 - On release, select the destination from the current position and velocity. For an offset measured in points, use `offset.value = withSpring(target, { ...motionSprings.ui, velocity })` [K34]. Convert velocity to the same units and sign as the offset. Use damping, stiffness and mass together. Omit duration and dampingRatio from that preset.
 - On cancellation, settle to a valid state. Ignore stale completion callbacks after reversal. A second press must not duplicate a pending action.
 
+## Release thresholds (starting values)
+
+Decide on release in this order, then settle with the spring from the section above.
+
+1. Movement below the touch slop (about 8 dp [K48]) was a tap. Do nothing.
+2. If the release velocity (measured over the last 100 ms or so) is above the fling threshold, the direction decides: toward the destination commits, away returns, whatever the distance. Start near 500 points per second [K82] and tune on a device. Do not mix this with the 0.11 px/ms figure in the same source: that one is an average over the whole swipe, a different measure.
+3. Otherwise commit if the element passed about half of its travel [K49].
+
+Past the end of the travel, resist instead of stopping hard: `shown = (1 − 1 ÷ (overshoot × 0.55 ÷ size + 1)) × size`, where `overshoot` is the finger distance beyond the edge and `size` is the container size on that axis [K82]. Release springs back with the release velocity.
+
+These values are not measured facts. Test with a real finger: a slow drag past half, a short fast flick, a long slow drag under half, a fast flick backwards. Without that run they are `NOT_TESTED`.
+
+## Haptics
+
+- A haptic completes a motion; it is never the only signal [K84]. Keep the visual and the label; keep it short, one discrete event at a time [K84].
+- Fire it at the moment of commit: threshold crossed, snap into place, toggle flips. One haptic per event, none during a continuous drag.
+- Use the project's installed haptics API. If there is none, ask before adding a dependency, and check the current Expo documentation first; this skill does not name a package.
+- Respect the system setting. Haptics are independent of reduced motion: with reduced motion on, travel goes and the haptic can stay.
+- A haptic on the emulator cannot be felt: mark it `NOT_TESTED` unless a real device was used.
+
 ## Reuse before building
 
 Check these before writing a sheet, swipe row or drag by hand. Verify each one against the project's versions; the facts below were checked on 2026-12-04.
@@ -78,10 +98,24 @@ Find out who mirrors the layout before reading a direction. If the app relies on
 5. Enable reduced motion and restart. Check every final state.
 6. Switch to RTL and restart. Check position, drag direction and release.
 7. Rotate during travel and check updated bounds.
-8. Record the screen and replay the same interaction before and after the fix.
+8. Record the interaction and analyze it with [record.md](record.md). Cite frame numbers from the report. Replay the same repro before and after a fix.
 9. For list rows, open one row, then another: only one may stay open. Swipe the other way: nothing may appear, and the list must still scroll.
 10. Scroll the list starting on a row, straight and slightly diagonal, both ways: the list must move the full distance and no row may light up or open.
 11. With a row open, tap another row: it only closes the open row. Drag a closed row sideways and release: no page may open.
 12. Convert distances before judging a threshold: `adb shell input` uses pixels, React Native thresholds use density-independent points (pixels ÷ density). A 120 px drag on a 2.8x phone is only 43 pt.
 
 Report device, runtime and observations per check. Expo Go results apply to that client. Test a release build separately for performance claims.
+
+## Need to tool
+
+The Implement step points here for Expo and React Native. The cells below were moved unchanged from `SKILL.md`.
+
+| Need | Expo / React Native |
+|---|---|
+| State change, hover, open/close | Reanimated CSS transitions |
+| Enter/exit of mounted elements in React | Reanimated layout animations |
+| Imperative sequence, timeline | `withSequence`, `withDelay` |
+| Scroll-linked | Reanimated `useScrollOffset` |
+| Gesture with release velocity | Gesture Handler + `withSpring` |
+
+Expo and React Native stay on this page. Jetpack Compose is [compose.md](compose.md). Flutter is [flutter.md](flutter.md). A Lottie or Rive file is [assets.md](assets.md). The same numbers are in the Kotlin and Dart token files ([tokens.md](tokens.md)).

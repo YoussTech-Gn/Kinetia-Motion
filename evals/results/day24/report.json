@@ -1,0 +1,441 @@
+{
+  "schema_version": "1.0",
+  "tool": "kinetia analyze_recording",
+  "version": "2.0.0",
+  "generatedAt": "2026-12-10T22:45:13.878Z",
+  "target": "daftar-sheet-v2.mp4",
+  "limits": [
+    "changed-area measures change, not quality",
+    "changed-area saturates when most of the screen is already changing",
+    "the motion window ends when per-frame change falls under the threshold, so it is shorter than a token duration",
+    "curve family is not judged",
+    "check-level PARTIAL is reported as SKIPPED because the v1 probe vocabulary has no PARTIAL"
+  ],
+  "checks": [
+    {
+      "id": "capture_adequate",
+      "status": "PASS",
+      "evidence": {
+        "sourceFps": 34.27,
+        "analysisFps": 60,
+        "windowFrames": 42
+      }
+    },
+    {
+      "id": "single_motion",
+      "status": "PASS",
+      "evidence": {
+        "longestGapMs": 516.6666666666666
+      }
+    },
+    {
+      "id": "still_runs",
+      "status": "FAIL",
+      "evidence": {
+        "runs": [
+          {
+            "startFrame": 28,
+            "endFrame": 56,
+            "startMs": 466.6666666666667,
+            "endMs": 933.3333333333334,
+            "lengthMs": 483.3333333333333,
+            "class": "freeze",
+            "partially_excused": false
+          }
+        ],
+        "excused": [],
+        "isolatedStillFrames": 0,
+        "holdsDependent": false
+      }
+    },
+    {
+      "id": "hold_observed",
+      "status": "NOT_APPLICABLE",
+      "evidence": {}
+    },
+    {
+      "id": "hold_position",
+      "status": "NOT_APPLICABLE",
+      "evidence": {}
+    },
+    {
+      "id": "holds_budget",
+      "status": "NOT_APPLICABLE",
+      "evidence": {}
+    },
+    {
+      "id": "interrupt_jump",
+      "status": "SKIPPED",
+      "evidence": {
+        "reason": "no --interrupt-at"
+      }
+    },
+    {
+      "id": "duration",
+      "status": "SKIPPED",
+      "evidence": {
+        "reason": "no --expect-ms"
+      }
+    },
+    {
+      "id": "artifact_integrity",
+      "status": "PASS",
+      "evidence": {
+        "sheet": "sheet.png",
+        "bytes": 1221907,
+        "frames": 42,
+        "drawbox": true
+      }
+    }
+  ],
+  "evidence": {
+    "video": {
+      "sourceFps": 34.27,
+      "variableFrameRate": true,
+      "durationMs": 1080,
+      "width": 1084,
+      "height": 2412
+    },
+    "analysis": {
+      "fps": 60,
+      "scaleWidth": 320,
+      "pixelThreshold": 8,
+      "noise": 0,
+      "peak": 0.32301176264044945,
+      "motionThreshold": 0.048451764396067416,
+      "stillThreshold": 0.009690352879213484
+    },
+    "window": {
+      "startMs": 350,
+      "endMs": 1033.3333333333333,
+      "windowMs": 683.3333333333333,
+      "settleMs": 650
+    },
+    "frames": [
+      {
+        "i": 21,
+        "tMs": 350,
+        "activity": 0.11103844803370787,
+        "meanAbsDiff": 2.1211069171348313,
+        "class": "active"
+      },
+      {
+        "i": 22,
+        "tMs": 366.6666666666667,
+        "activity": 0.21090677668539326,
+        "meanAbsDiff": 3.2046787219101125,
+        "class": "active"
+      },
+      {
+        "i": 23,
+        "tMs": 383.3333333333333,
+        "activity": 0.15880003511235954,
+        "meanAbsDiff": 3.450438904494382,
+        "class": "active"
+      },
+      {
+        "i": 24,
+        "tMs": 400,
+        "activity": 0.32301176264044945,
+        "meanAbsDiff": 7.583532303370786,
+        "class": "active"
+      },
+      {
+        "i": 25,
+        "tMs": 416.6666666666667,
+        "activity": 0.1204222261235955,
+        "meanAbsDiff": 4.963022296348314,
+        "class": "active"
+      },
+      {
+        "i": 26,
+        "tMs": 433.3333333333333,
+        "activity": 0.062420997191011234,
+        "meanAbsDiff": 3.0738061797752807,
+        "class": "active"
+      },
+      {
+        "i": 27,
+        "tMs": 450,
+        "activity": 0.04819171348314607,
+        "meanAbsDiff": 0.9451852176966292,
+        "class": "still"
+      },
+      {
+        "i": 28,
+        "tMs": 466.6666666666667,
+        "activity": 0,
+        "meanAbsDiff": 0,
+        "class": "freeze"
+      },
+      {
+        "i": 29,
+        "tMs": 483.3333333333333,
+        "activity": 0,
+        "meanAbsDiff": 0,
+        "class": "freeze"
+      },
+      {
+        "i": 30,
+        "tMs": 500,
+        "activity": 0,
+        "meanAbsDiff": 0,
+        "class": "freeze"
+      },
+      {
+        "i": 31,
+        "tMs": 516.6666666666666,
+        "activity": 0,
+        "meanAbsDiff": 0,
+        "class": "freeze"
+      },
+      {
+        "i": 32,
+        "tMs": 533.3333333333334,
+        "activity": 0,
+        "meanAbsDiff": 0,
+        "class": "freeze"
+      },
+      {
+        "i": 33,
+        "tMs": 550,
+        "activity": 0,
+        "meanAbsDiff": 0,
+        "class": "freeze"
+      },
+      {
+        "i": 34,
+        "tMs": 566.6666666666666,
+        "activity": 0,
+        "meanAbsDiff": 0,
+        "class": "freeze"
+      },
+      {
+        "i": 35,
+        "tMs": 583.3333333333334,
+        "activity": 0,
+        "meanAbsDiff": 0,
+        "class": "freeze"
+      },
+      {
+        "i": 36,
+        "tMs": 600,
+        "activity": 0,
+        "meanAbsDiff": 0,
+        "class": "freeze"
+      },
+      {
+        "i": 37,
+        "tMs": 616.6666666666666,
+        "activity": 0,
+        "meanAbsDiff": 0,
+        "class": "freeze"
+      },
+      {
+        "i": 38,
+        "tMs": 633.3333333333334,
+        "activity": 0,
+        "meanAbsDiff": 0,
+        "class": "freeze"
+      },
+      {
+        "i": 39,
+        "tMs": 650,
+        "activity": 0,
+        "meanAbsDiff": 0,
+        "class": "freeze"
+      },
+      {
+        "i": 40,
+        "tMs": 666.6666666666666,
+        "activity": 0,
+        "meanAbsDiff": 0,
+        "class": "freeze"
+      },
+      {
+        "i": 41,
+        "tMs": 683.3333333333334,
+        "activity": 0,
+        "meanAbsDiff": 0,
+        "class": "freeze"
+      },
+      {
+        "i": 42,
+        "tMs": 700,
+        "activity": 0,
+        "meanAbsDiff": 0,
+        "class": "freeze"
+      },
+      {
+        "i": 43,
+        "tMs": 716.6666666666666,
+        "activity": 0,
+        "meanAbsDiff": 0,
+        "class": "freeze"
+      },
+      {
+        "i": 44,
+        "tMs": 733.3333333333334,
+        "activity": 0,
+        "meanAbsDiff": 0,
+        "class": "freeze"
+      },
+      {
+        "i": 45,
+        "tMs": 750,
+        "activity": 0,
+        "meanAbsDiff": 0,
+        "class": "freeze"
+      },
+      {
+        "i": 46,
+        "tMs": 766.6666666666666,
+        "activity": 0,
+        "meanAbsDiff": 0,
+        "class": "freeze"
+      },
+      {
+        "i": 47,
+        "tMs": 783.3333333333334,
+        "activity": 0,
+        "meanAbsDiff": 0,
+        "class": "freeze"
+      },
+      {
+        "i": 48,
+        "tMs": 800,
+        "activity": 0,
+        "meanAbsDiff": 0,
+        "class": "freeze"
+      },
+      {
+        "i": 49,
+        "tMs": 816.6666666666666,
+        "activity": 0,
+        "meanAbsDiff": 0,
+        "class": "freeze"
+      },
+      {
+        "i": 50,
+        "tMs": 833.3333333333334,
+        "activity": 0,
+        "meanAbsDiff": 0,
+        "class": "freeze"
+      },
+      {
+        "i": 51,
+        "tMs": 850,
+        "activity": 0,
+        "meanAbsDiff": 0,
+        "class": "freeze"
+      },
+      {
+        "i": 52,
+        "tMs": 866.6666666666666,
+        "activity": 0,
+        "meanAbsDiff": 0,
+        "class": "freeze"
+      },
+      {
+        "i": 53,
+        "tMs": 883.3333333333334,
+        "activity": 0,
+        "meanAbsDiff": 0,
+        "class": "freeze"
+      },
+      {
+        "i": 54,
+        "tMs": 900,
+        "activity": 0,
+        "meanAbsDiff": 0,
+        "class": "freeze"
+      },
+      {
+        "i": 55,
+        "tMs": 916.6666666666666,
+        "activity": 0,
+        "meanAbsDiff": 0,
+        "class": "freeze"
+      },
+      {
+        "i": 56,
+        "tMs": 933.3333333333334,
+        "activity": 0,
+        "meanAbsDiff": 0,
+        "class": "freeze"
+      },
+      {
+        "i": 57,
+        "tMs": 950,
+        "activity": 0.12655372191011235,
+        "meanAbsDiff": 4.405069346910112,
+        "class": "active"
+      },
+      {
+        "i": 58,
+        "tMs": 966.6666666666666,
+        "activity": 0.15326544943820225,
+        "meanAbsDiff": 5.675171172752809,
+        "class": "active"
+      },
+      {
+        "i": 59,
+        "tMs": 983.3333333333334,
+        "activity": 0.30307672050561796,
+        "meanAbsDiff": 7.395913799157303,
+        "class": "active"
+      },
+      {
+        "i": 60,
+        "tMs": 1000,
+        "activity": 0.35223841292134833,
+        "meanAbsDiff": 8.026149929775281,
+        "class": "active"
+      },
+      {
+        "i": 61,
+        "tMs": 1016.6666666666666,
+        "activity": 0.19762552668539327,
+        "meanAbsDiff": 5.376597612359551,
+        "class": "active"
+      },
+      {
+        "i": 62,
+        "tMs": 1033.3333333333333,
+        "activity": 0.09619469803370786,
+        "meanAbsDiff": 2.470826018258427,
+        "class": "active"
+      }
+    ],
+    "holds": [],
+    "files": {
+      "sheet": "sheet.png",
+      "sheetIndex": "sheet.index.json"
+    },
+    "parameters": {
+      "fps": 60,
+      "motionThreshold": 0.15,
+      "stillFactor": 0.2,
+      "minStillMs": 50,
+      "freezeMs": 100,
+      "jumpFactor": 3,
+      "jumpPartial": 2,
+      "maxGapMs": 600,
+      "pixelThreshold": 8,
+      "scaleWidth": 320,
+      "padMs": 250,
+      "minWindowFrames": 8,
+      "holdCoverage": 0.8,
+      "maxHoldShare": 0.5,
+      "holdTolFrames": 1
+    }
+  },
+  "summary": {
+    "pass": 3,
+    "partial": 0,
+    "fail": 1,
+    "skipped": 2,
+    "notApplicable": 3,
+    "freezeOrStutter": true
+  }
+}

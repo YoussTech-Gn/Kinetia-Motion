@@ -4,7 +4,7 @@ Thank you for helping improve motion and interaction quality. Contributions can 
 
 ## Report a problem
 
-[Open an issue](https://github.com/YoussTech-Gn/Kinetia/issues/new) and describe the interaction, what you expected, what happened, and how to reproduce it. Include the relevant platform, browser or device, reduced-motion and RTL settings, and Kinetia version when known. Remove private code and credentials before sharing examples.
+[Open an issue](https://github.com/YoussTech-Gn/Kinetia-Motion/issues/new) and describe the interaction, what you expected, what happened, and how to reproduce it. Include the relevant platform, browser or device, reduced-motion and RTL settings, and Kinetia version when known. Remove private code and credentials before sharing examples.
 
 For an idea, explain the problem and a concrete scenario. Small documentation fixes can go directly to a pull request.
 

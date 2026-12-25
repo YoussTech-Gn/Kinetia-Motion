@@ -1,16 +1,20 @@
 # 05-bottom-sheet (baseline) final answer
 
-The sheet in `App.tsx` now follows the finger and settles open or closed on release. I haven't run it. `node_modules` isn't installed, so it's untested on a device and not type-checked.
+I've made the sheet draggable, but I haven't run it. There's no `node_modules` here, so nothing was type-checked and I haven't tried it on a device or simulator.
 
-I wrote it with `Gesture.Pan()` and `GestureDetector`, which I know from earlier gesture-handler versions. I couldn't check that `react-native-gesture-handler` 3.5 still accepts that API, so confirm it compiles when you first run it.
+**What changed**
+- **`BottomSheet.tsx` (new):** holds the sheet, the pan gesture and the settle logic.
+- **`App.tsx`:** now only owns the shared `translateY` and the toggle button.
 
-**What I did and why**
-- **Position:** One shared value holds the sheet's offset, where 0 is open and 420 is closed. The sheet is always rendered and moved with a transform. The old `open &&` condition would have removed it before a close animation could play.
-- **Dragging:** The offset is clamped between open and closed. The gesture runs on the UI thread through Reanimated, so it doesn't wait on React renders.
-- **Release:** The code projects where the sheet would coast to (position plus velocity × 0.15 s) and picks the nearer end. A fast flick therefore wins over a slow, short drag. The release velocity is passed into `withSpring`, so the motion doesn't jerk when the finger lifts.
-- **Grabbing while it moves:** On touch-down the animation is cancelled and the drag starts from the sheet's current position. Nothing blocks touches during the animation.
-- **Button:** It toggles with the same spring and also cancels any animation in progress. Its label is now a fixed "Toggle sheet", because showing "Open"/"Close" would need the JS thread to track the UI-thread position.
-- **RTL (Arabic):** The drag is vertical and the layout uses `left: 0; right: 0` with symmetric padding, so nothing needs mirroring. The title aligns to the start edge on its own. I added no horizontal logic, since a hardcoded left or right would break in RTL.
-- **Root view:** The screen is wrapped in `GestureHandlerRootView`, which gesture handlers need to work.
+**Choices**
+- **One shared value.** `translateY` runs from 0 (open) to 420 (closed). The finger, the spring and the button all write to it, so there's no separate open/closed state to keep in sync. The sheet is always mounted and moves off-screen when closed. That's what lets it animate and be grabbed.
+- **Follows the finger.** `onUpdate` sets the position to where the drag started plus the finger's travel, clamped to 0–420.
+- **Settling uses velocity.** On release I project the position 0.2 s ahead using the release velocity. The sheet opens if that point is in the top half and closes otherwise. A short fast flick therefore wins over a slow drag that ends at the same spot. The spring also starts at the release velocity, so the motion carries on smoothly.
+- **Grabbing mid-motion.** `onBegin` calls `cancelAnimation`, which freezes the sheet where it is. The drag then continues from that position. The toggle button also works mid-animation, because it reads the current position.
+- **Worklets.** Everything runs on the UI thread, so there's no per-frame JS round trip.
+- **RTL.** Dragging is vertical, so RTL doesn't change the gesture. The layout uses `left: 0` and `right: 0` and symmetric `paddingHorizontal`, so nothing needs mirroring. Text follows the writing direction on its own. The app still has to enable RTL (`supportsRTL` in `app.json` or `I18nManager`). There's no `app.json` in `project/`, so I left that alone.
+- **Libraries.** I used only `react-native-gesture-handler` and `react-native-reanimated`, with no new dependencies. `GestureHandlerRootView` now wraps the app, which gesture-handler needs.
 
-I used only what's already in `package.json`. `react-native-worklets` is the dependency Reanimated 4 needs for its worklets, and the Babel preset in `babel.config.js` should handle that.
+**Things to check**
+- I wrote this against the `Gesture.Pan()` and `GestureDetector` API. I couldn't confirm it matches gesture-handler `~3.5.1` without installing it. If that version has deprecated or changed it, the fix is confined to the `pan` definition in `BottomSheet.tsx`.
+- The button label is now a fixed "Toggle sheet" instead of "Open/Close sheet". I did that to avoid a UI-thread-to-JS state sync just for a label. Say if you want the label to change and I'll add it.

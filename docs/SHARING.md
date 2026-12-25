@@ -12,7 +12,7 @@ Most UI animations break when you interrupt them.
 Kinetia is an agent skill that builds the motion and then proves it: reduced motion hides nothing, a drawer closed mid-open turns back instead of jumping, and RTL mirrors.
 
 Web + React Native. MIT.
-https://github.com/YoussTech-Gn/Kinetia
+https://github.com/YoussTech-Gn/Kinetia-Motion
 ```
 
 ## LinkedIn
@@ -26,8 +26,8 @@ On the web a bundled Chromium probe runs those checks and fails loudly. On React
 
 I measured it on five tasks with the same model and tools, with and without the skill: 11/20 without, 15/21 with. Better on four tasks, tied on one, and the README says where it still failed.
 
-MIT. Install with one command: gh skill install YoussTech-Gn/Kinetia kinetia
-https://github.com/YoussTech-Gn/Kinetia
+MIT. Install with one command: gh skill install YoussTech-Gn/Kinetia-Motion kinetia
+https://github.com/YoussTech-Gn/Kinetia-Motion
 ```
 
 ## Reddit
@@ -49,13 +49,13 @@ I kept getting animations from agents that looked fine once and broke the moment
 
 Kinetia is a skill folder for Claude Code (also Cursor, Codex, Windsurf, Gemini CLI):
 
-    gh skill install YoussTech-Gn/Kinetia kinetia --agent claude-code
+    gh skill install YoussTech-Gn/Kinetia-Motion kinetia --agent claude-code
 
 It makes the agent decide whether something should move at all, build it with the project's own stack, and then check it. On the web there is a Playwright probe that reverses every animation 80 ms in and fails on a jump, checks reduced motion, and checks RTL. On React Native it is a written device checklist.
 
 Measured on five tasks, same model and tools: 11/20 without the skill, 15/21 with it. The README lists what still failed.
 
-https://github.com/YoussTech-Gn/Kinetia (MIT)
+https://github.com/YoussTech-Gn/Kinetia-Motion (MIT)
 ```
 
 ### r/reactnative
@@ -73,7 +73,7 @@ Kinetia is an agent skill (Claude Code, Cursor, Codex and others) for motion and
 
 There is no automated mobile probe in v1. The agent follows a device checklist and labels anything it could not run as NOT_TESTED.
 
-https://github.com/YoussTech-Gn/Kinetia (MIT)
+https://github.com/YoussTech-Gn/Kinetia-Motion (MIT)
 ```
 
 ## Hacker News (Show HN)

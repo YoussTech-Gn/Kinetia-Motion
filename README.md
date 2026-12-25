@@ -1,13 +1,17 @@
 # Kinetia — open-source AI agent skill for UI animation
 
-[![MIT license](https://img.shields.io/github/license/YoussTech-Gn/Kinetia)](LICENSE)
-[![Last commit](https://img.shields.io/github/last-commit/YoussTech-Gn/Kinetia)](https://github.com/YoussTech-Gn/Kinetia/commits/main)
+[![MIT license](https://img.shields.io/github/license/YoussTech-Gn/Kinetia-Motion)](LICENSE)
+[![Last commit](https://img.shields.io/github/last-commit/YoussTech-Gn/Kinetia-Motion)](https://github.com/YoussTech-Gn/Kinetia-Motion/commits/main)
 
 > Kinetia decides whether something should move, builds the motion, and proves it does not break when interrupted, with reduced motion on, or in right-to-left layouts.
 
 ![Two illustrated travel menus close 80 ms after opening. The left drawer jumps fully open before closing. The right drawer reverses smoothly. The position graphs show the jump and the continuous turn.](docs/media/drawer-reversal.webp)
 
 *Both drawers get the same close command at 80 ms. Two keyframe animations restart from fully open. One CSS transition reverses from its current position. The [renderer](tools/record_drawer_gif.mjs) replays positions from the [test fixtures](evals/fixtures/) at 8× slow motion.* [Open the GIF](docs/media/drawer-interrupt.gif)
+
+![Synthesized contact sheet of a white box whose motion repeats two frames. This is not a recording of a product.](docs/media/synthesized-stutter-sheet.png)
+
+*Synthesized. A generated clip, not a person's screen, was analyzed on 2026-12-09. The analyzer reported still frames 18–19 (600–633 ms). The sheet is `docs/media/synthesized-stutter-sheet.png`.*
 
 Kinetia is an [Agent Skill](https://agentskills.io) for websites and web apps (CSS, Tailwind v4, React, Next.js, Motion, GSAP) and React Native / Expo apps (Reanimated 4, Gesture Handler). It also reviews how controls respond to the finger: press feedback, scroll versus swipe, long press, enter and exit of sheets and dialogs. A smooth animation on a row that steals the scroll is still a defect.
 
@@ -49,7 +53,7 @@ Kinetia is a folder, not one file: `SKILL.md` plus `references/`, `assets/` (mot
 [`gh skill install`](https://cli.github.com/manual/gh_skill_install) copies the folder into the directory your agent reads (tested with GitHub CLI 2.96). From your project:
 
 ```bash
-gh skill install YoussTech-Gn/Kinetia kinetia --agent claude-code
+gh skill install YoussTech-Gn/Kinetia-Motion kinetia --agent claude-code
 ```
 
 Replace `claude-code` with `cursor`, `codex`, `gemini-cli`, `windsurf`, `github-copilot`, or another value from `gh skill install --help`. Add `--scope user` to install it for every project on this machine. `gh skill update` pulls a newer release later.
@@ -59,7 +63,7 @@ Replace `claude-code` with `cursor`, `codex`, `gemini-cli`, `windsurf`, `github-
 Clone once, then copy the folder to your agent's skill path:
 
 ```bash
-git clone --depth 1 https://github.com/YoussTech-Gn/Kinetia.git /tmp/kinetia
+git clone --depth 1 https://github.com/YoussTech-Gn/Kinetia-Motion.git /tmp/kinetia
 mkdir -p .claude/skills && cp -r /tmp/kinetia/skills/kinetia .claude/skills/
 ```
 
@@ -71,9 +75,9 @@ mkdir -p .claude/skills && cp -r /tmp/kinetia/skills/kinetia .claude/skills/
 | Windsurf | `.windsurf/skills/kinetia/` ([docs](https://docs.windsurf.com/windsurf/cascade/skills)) | `@kinetia` |
 | Gemini CLI | `.gemini/skills/kinetia/` or `.agents/skills/kinetia/` ([docs](https://geminicli.com/docs/cli/skills/)) | ask it to use the kinetia skill; `/skills list` to confirm |
 
-Gemini CLI also has its own installer: `gemini skills install https://github.com/YoussTech-Gn/Kinetia.git --path skills/kinetia --scope workspace`. If your version rejects `--path`, use one of the methods above.
+Gemini CLI also has its own installer: `gemini skills install https://github.com/YoussTech-Gn/Kinetia-Motion.git --path skills/kinetia --scope workspace`. If your version rejects `--path`, use one of the methods above.
 
-**Chat without file access** (ChatGPT, Claude on the web): paste [SKILL.md](https://raw.githubusercontent.com/YoussTech-Gn/Kinetia/main/skills/kinetia/SKILL.md) as the first message. The agent can then decide and specify motion, but cannot run the checks, and has to say so.
+**Chat without file access** (ChatGPT, Claude on the web): paste [SKILL.md](https://raw.githubusercontent.com/YoussTech-Gn/Kinetia-Motion/main/skills/kinetia/SKILL.md) as the first message. The agent can then decide and specify motion, but cannot run the checks, and has to say so.
 
 ### Optional: the checks
 
@@ -130,8 +134,9 @@ Each works alone. When more than one is installed, Kinetia hands design question
 
 ## Limits
 
-- No automated probe for mobile in v1. React Native motion is checked with a written checklist on a device or emulator.
-- The probe runs in Chromium only. Firefox and WebKit differences are covered by written rules, not by a run.
+- No automated probe for mobile in v1. React Native motion is checked with a written checklist on a device or emulator, or with a recording analyzed by `skills/kinetia/scripts/analyze_recording.mjs`.
+- The probe runs in Chromium only. It sees DOM geometry, not pixels. Firefox and WebKit differences are covered by written rules, not by a run.
+- The recording analyzer sees real frames. It can flag a freeze, a stutter or a jump. It does not judge whether the motion looks good, and a debug build can run slower than a release build. A recording that was not made is `NOT_TESTED`.
 - The numbers above come from this repository's fixtures and five tasks, one model, one run each. They are not a benchmark across agents.
 - Kinetia points to proven libraries (for example the Expo UI bottom sheet or `ReanimatedSwipeable`) and does not bundle them.
 
@@ -142,6 +147,10 @@ Read the [contribution guide](CONTRIBUTING.md) for setup, checks, and pull reque
 ## Share it
 
 If Kinetia helped, star the repository or send one of the drafts in [docs/SHARING.md](docs/SHARING.md).
+
+## Built on
+
+Kinetia is MIT. Its design draws on 13 sources (eleven open projects and services, and two Apple references), credited in [CREDITS.md](CREDITS.md).
 
 ## License
 

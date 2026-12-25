@@ -28,7 +28,7 @@ List, per screen, every element that reacts to touch: buttons, rows, chips, tabs
 | Preview and long press | Long press fires after 400–500 ms (Android 400 ms [K48], React Native 500 ms by default [K44]) and shows feedback (scale, highlight or haptic) before it acts. Releasing outside cancels it. | Long press acts immediately with no feedback, or never shows that it is coming. |
 | Drag and swipe release | The element follows the finger 1:1 (resistance only past the end). On release, commit when it passed about half its travel or was flicked fast [K49]; otherwise return. Either way, continue from the current position and velocity with a spring; never jump. | A row moves half as far as the finger; a fast flick snaps back. |
 | Confirm | Ask only when the action cannot be undone; an undoable action acts at once and offers Undo [K46]. Two gestures for the same action behave the same way. The way out never repeats the action's own verb: in French "Annuler" beside "Annuler l'opération" reads as one action, so rename the action, not the dismiss. | A confirm dialog in front of an action that already has Undo. |
-| Enter and exit | Everything that enters also leaves: sheets, dialogs, toasts and bars animate out, faster than they came in (enter decelerates, ease-out; exit accelerates, ease-in [K50]; most UI changes 150–300 ms), and unmount only after the exit. Backdrops fade; they do not slide with the sheet. Keep the placement an element opened with (side, pivot, flip) until its exit ends; compute it again only on the next open. | A dialog vanishes in one frame; a dim layer slides up.; a menu that flipped upward jumps back below while it closes. |
+| Enter and exit | Everything that enters also leaves: sheets, dialogs, toasts and bars animate out, faster than they came in (entering and settling use `--motion-ease-out`; only an element leaving the screen uses `--motion-ease-in` [K50], one duration token shorter than its entrance; most UI changes 150–300 ms), and unmount only after the exit. Backdrops fade; they do not slide with the sheet. Keep the placement an element opened with (side, pivot, flip) until its exit ends; compute it again only on the next open. | A dialog vanishes in one frame; a dim layer slides up.; a menu that flipped upward jumps back below while it closes. |
 | Disabled | A control that cannot act looks unavailable at rest; check that no animated style overrides the disabled look. | Save looks active at 0. |
 | Reach and size | Touch targets at least 44–48 points; primary actions in the lower, thumb-side half. | A small icon in a top corner is the only way to an action. |
 | Lag | Gestures and their animations run on the UI thread; nothing waits for JavaScript during a drag. Watch the performance monitor while scrolling a long list and while opening a sheet. | The sheet stutters while the list rerenders. |
@@ -37,7 +37,7 @@ List, per screen, every element that reacts to touch: buttons, rows, chips, tabs
 
 ## 3. Test on a device, every gesture both ways
 
-For each item in the inventory: tap it, press and scroll away, scroll across it vertically with a slightly diagonal finger, swipe it both directions, long press it, and trigger its enter and exit. Repeat in the other text direction and with reduced motion. Record what happened, not what the code suggests. A finding that was only read in code is `NOT_TESTED`.
+For each item in the inventory: tap it, press and scroll away, scroll across it vertically with a slightly diagonal finger, swipe it both directions, long press it, and trigger its enter and exit. Repeat in the other text direction and with reduced motion. Record what happened, not what the code suggests. A finding that was only read in code is `NOT_TESTED`. A screen recording is judged by [record.md](record.md), not by watching the clip once.
 
 After a change to a shared component, open every screen that uses it and look at it at rest before testing gestures: a styling change can break a layout that no type check sees. With NativeWind v4, a function `style` on `Pressable` can be dropped; keep layout in a static style and put the pressed look on a child [K47].
 
@@ -58,4 +58,4 @@ Rules from a user or a brief are checked against the sources above before they a
 
 ## 5. Report
 
-For each finding: screen, element, what the user does, what happens, what should happen, the rule above it breaks, and the fix. Fix the cause in the shared component when one exists, so every screen gets it.
+For each finding: screen, element, what the user does, what happens, what should happen, the rule above it breaks, and the fix. Fix the cause in the shared component when one exists, so every screen gets it. Present the findings in the table of [review.md](review.md).

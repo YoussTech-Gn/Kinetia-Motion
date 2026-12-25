@@ -59,3 +59,33 @@ Sources opened 2026-12-04. Derived calculations and project defaults are identif
 | K53 | Expo UI BottomSheet (drop-in for @gorhom/bottom-sheet) | https://docs.expo.dev/versions/latest/sdk/ui/drop-in-replacements/bottomsheet/ | 2026-12-04 |
 | K54 | @gorhom/bottom-sheet (v5, package.json peers) | https://github.com/gorhom/react-native-bottom-sheet | 2026-12-04 |
 | K55 | Parcel CSS (now Lightning CSS) v1.8.0 release notes: `:dir()` downlevelled to `:lang()`; reproduced in a Vite 8 + Tailwind 4 build | https://github.com/parcel-bundler/parcel-css/releases/tag/v1.8.0 | 2026-12-04 |
+| K56 | LottieFiles motion-design-skill, commit d77a9fc | https://github.com/lottiefiles/motion-design-skill | 2026-12-09 |
+| K57 | Kyle Zantos design-motion-principles, commit 4a9ca87 | https://github.com/kylezantos/design-motion-principles | 2026-12-09 |
+| K58 | Adrien Thevon genjutsu, commit 19fc338 | https://github.com/AThevon/genjutsu | 2026-12-09 |
+| K59 | LottieFiles Creator MCP docs (page last updated 2026-11-10; read 2026-12-09) | https://docs.lottiefiles.com/en/creator-mcp | 2026-11-10 |
+| K60 | Rive MCP and CLI docs (read 2026-12-09; MCP page and CLI getting-started page showed no separate last-updated stamp) | https://rive.app/docs/editor/ai/mcp | 2026-12-09 |
+| K61 | Chris Banes skills / compose-animations, commit 3ef11ef | https://github.com/chrisbanes/skills | 2026-12-09 |
+| K62 | madteacher mad-agents-skills / flutter-animations, commit 2fb67e3 | https://github.com/madteacher/mad-agents-skills | 2026-12-09 |
+| K63 | Henry Castro agent-artifacts / verify-ui-motion, commit 903f1e8 | https://github.com/hcastro/agent-artifacts | 2026-12-09 |
+| K64 | yschimke skills / compose-preview, commit a0bec71 | https://github.com/yschimke/skills | 2026-12-09 |
+| K65 | Compose: Customize animations (spring dampingRatio and stiffness; a spring keeps velocity when the target changes) | https://developer.android.com/develop/ui/compose/animation/customize | 2026-12-09 |
+| K66 | Compose: Spring constants (DampingRatioNoBouncy 1, StiffnessMedium 1500, StiffnessMediumLow 400). Page last updated 2026-12-08 | https://developer.android.com/reference/kotlin/androidx/compose/animation/core/Spring | 2026-12-09 |
+| K67 | Compose: SpringSimulation.kt (natural frequency is sqrt(stiffness); damping coefficient is 2 × that frequency × dampingRatio; mass is implicit 1) | https://github.com/androidx/androidx/blob/androidx-main/compose/animation/animation-core/src/commonMain/kotlin/androidx/compose/animation/core/SpringSimulation.kt | 2026-12-09 |
+| K68 | Compose: MotionDurationScale (scaleFactor 0 finishes on the next frame). Page last updated 2026-12-08 | https://developer.android.com/reference/kotlin/androidx/compose/ui/MotionDurationScale | 2026-12-09 |
+| K69 | Flutter: SpringDescription (mass, stiffness, damping coefficient; withDampingRatio sets damping = ratio × 2 × sqrt(mass × stiffness)) | https://api.flutter.dev/flutter/physics/SpringDescription-class.html | 2026-12-09 |
+| K70 | Flutter: MediaQuery.disableAnimationsOf | https://api.flutter.dev/flutter/widgets/MediaQuery/disableAnimationsOf.html | 2026-12-09 |
+| K71 | Flutter: timeDilation (slows animations to help in development) | https://api.flutter.dev/flutter/scheduler/timeDilation.html | 2026-12-09 |
+| K72 | Compose: Quick guide (alpha keeps the composable in composition; AnimatedVisibility removes it) | https://developer.android.com/develop/ui/compose/animation/quick-guide | 2026-12-09 |
+| K73 | Compose: AnimatedVisibility (content is removed and disposed after the exit finishes) | https://developer.android.com/reference/kotlin/androidx/compose/animation/AnimatedVisibility.composable | 2026-12-09 |
+| K74 | Compose: AnimatedContent (read targetState in the content lambda; contentKey; outgoing content is disposed) | https://developer.android.com/reference/kotlin/androidx/compose/animation/AnimatedContent.composable | 2026-12-09 |
+| K75 | Compose: CapturedAnimatedVisibility (child leaves composition immediately; the exit plays a captured frame) | https://developer.android.com/reference/kotlin/androidx/compose/animation/CapturedAnimatedVisibility.composable | 2026-12-09 |
+| K76 | Flutter: AnimationController (create in initState, dispose in dispose; play, reverse, stop, fling) | https://api.flutter.dev/flutter/animation/AnimationController-class.html | 2026-12-09 |
+| K77 | Flutter: AnimationController.dispose (the object is not usable after dispose) | https://api.flutter.dev/flutter/animation/AnimationController/dispose.html | 2026-12-09 |
+| K78 | Flutter: Interval (0 until begin, then the curve, then 1 after end) | https://api.flutter.dev/flutter/animation/Interval-class.html | 2026-12-09 |
+| K79 | Flutter: Curves.elasticOut (an oscillating curve that overshoots its bounds) | https://api.flutter.dev/flutter/animation/Curves/elasticOut-constant.html | 2026-12-09 |
+| K80 | Kinetia recorder timing: quiet pad 300 ms and Android interrupt 80 ms after the trigger. Same delay the web probe already uses. Not re-measured on a device on this date | skills/kinetia/scripts/interrupt_probe.mjs | 2026-12-09 |
+| K81 | Measured gap from `record_web.mjs` `created` (`Date.now()` just after `newPage()`) to Playwright `recordVideo` time 0. Playwright 1.65.2, Chromium 159.0.8154.6, Windows, 2026-12-09. First launch: 205 ms green and 231 ms red. Next four launches: green 41, 43, 47, 49 ms and red 64, 67, 67, 70 ms. Frame step 40 ms | evals/results/day19/video-clock-offset.md | 2026-12-09 |
+| K82 | Emil Kowalski skills repository (commit `8191efe`: press `scale(0.97)`, enter start `scale(0.95)`, crossfade blur 2–5 px / ceiling under 20 px, rubber-band 0.55, fling velocity 500 px/s vs 0.11 px/ms average) | https://github.com/emilkowalski/skills | 2026-12-10 |
+| K83 | Paul Bakaus Impeccable repository (commit `bd7958f`: studied as competitor benchmark arm and motion review comparison; exits faster than entrances, bounded blur/paint work, reduced-motion alternatives) | https://github.com/pbakaus/impeccable | 2026-12-10 |
+| K84 | Apple Human Interface Guidelines: Motion and Playing haptics (motion and haptics supplement visual feedback, stay optional, short discrete events) | https://developer.apple.com/design/human-interface-guidelines/motion ; https://developer.apple.com/design/human-interface-guidelines/playing-haptics | 2026-12-10 |
+| K85 | Apple Core Animation `CAMediaTimingFunctionName.easeIn` (Bézier control points `(0.42, 0.0)` and `(1.0, 1.0)`, adopted as `--motion-ease-in` / `motionEase.easeIn`) | https://developer.apple.com/documentation/quartzcore/camediatimingfunctionname/easein | 2026-12-10 |

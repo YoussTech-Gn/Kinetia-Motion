@@ -4,6 +4,10 @@ Single place that says where the build is. Update it at the end of every plan da
 
 Last updated: 2026-12-12 (privacy scrub, CI and React Native checks, local branch `kinetia-2.0-clean`) · Version in SKILL.md: 2.0.0 · Branch: `kinetia-2.0-clean` · [GitHub repository](https://github.com/YoussTech-Gn/Kinetia)
 
+## 2026-12-25 · release check
+
+On `kinetia-2.0` at `b063e5a`: GitHub CI passed. Locally (Linux, Node 22) all `node --test tools/*.test.mjs` tests passed (68/68) with the lint and probe fixture checks, using `KINETIA_CHROMIUM` for the browser. Old repository URLs now point to `Kinetia-Motion`. `npx skills add --list` finds the skill. This replaces the `GitHub CI is NOT_TESTED` notes below. Skills Directory: not submitted; `analyze_recording.mjs` runs `ffmpeg`/`ffprobe` through `child_process`, which its published rules count as execution.
+
 ## Day 5 review · 2026-12-04
 
 Local commit `291cf28` fixed issues found after the Day 5 references were added.

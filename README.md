@@ -1,7 +1,7 @@
 # Kinetia — open-source AI agent skill for UI animation
 
-[![MIT license](https://img.shields.io/github/license/YoussTech-Gn/Kinetia)](LICENSE)
-[![Last commit](https://img.shields.io/github/last-commit/YoussTech-Gn/Kinetia)](https://github.com/YoussTech-Gn/Kinetia/commits/main)
+[![MIT license](https://img.shields.io/github/license/YoussTech-Gn/Kinetia-Motion)](LICENSE)
+[![Last commit](https://img.shields.io/github/last-commit/YoussTech-Gn/Kinetia-Motion)](https://github.com/YoussTech-Gn/Kinetia-Motion/commits/main)
 
 > Kinetia decides whether something should move, builds the motion, and proves it does not break when interrupted, with reduced motion on, or in right-to-left layouts.
 
@@ -53,7 +53,7 @@ Kinetia is a folder, not one file: `SKILL.md` plus `references/`, `assets/` (mot
 [`gh skill install`](https://cli.github.com/manual/gh_skill_install) copies the folder into the directory your agent reads (tested with GitHub CLI 2.96). From your project:
 
 ```bash
-gh skill install YoussTech-Gn/Kinetia kinetia --agent claude-code
+gh skill install YoussTech-Gn/Kinetia-Motion kinetia --agent claude-code
 ```
 
 Replace `claude-code` with `cursor`, `codex`, `gemini-cli`, `windsurf`, `github-copilot`, or another value from `gh skill install --help`. Add `--scope user` to install it for every project on this machine. `gh skill update` pulls a newer release later.
@@ -63,7 +63,7 @@ Replace `claude-code` with `cursor`, `codex`, `gemini-cli`, `windsurf`, `github-
 Clone once, then copy the folder to your agent's skill path:
 
 ```bash
-git clone --depth 1 https://github.com/YoussTech-Gn/Kinetia.git /tmp/kinetia
+git clone --depth 1 https://github.com/YoussTech-Gn/Kinetia-Motion.git /tmp/kinetia
 mkdir -p .claude/skills && cp -r /tmp/kinetia/skills/kinetia .claude/skills/
 ```
 
@@ -75,9 +75,9 @@ mkdir -p .claude/skills && cp -r /tmp/kinetia/skills/kinetia .claude/skills/
 | Windsurf | `.windsurf/skills/kinetia/` ([docs](https://docs.windsurf.com/windsurf/cascade/skills)) | `@kinetia` |
 | Gemini CLI | `.gemini/skills/kinetia/` or `.agents/skills/kinetia/` ([docs](https://geminicli.com/docs/cli/skills/)) | ask it to use the kinetia skill; `/skills list` to confirm |
 
-Gemini CLI also has its own installer: `gemini skills install https://github.com/YoussTech-Gn/Kinetia.git --path skills/kinetia --scope workspace`. If your version rejects `--path`, use one of the methods above.
+Gemini CLI also has its own installer: `gemini skills install https://github.com/YoussTech-Gn/Kinetia-Motion.git --path skills/kinetia --scope workspace`. If your version rejects `--path`, use one of the methods above.
 
-**Chat without file access** (ChatGPT, Claude on the web): paste [SKILL.md](https://raw.githubusercontent.com/YoussTech-Gn/Kinetia/main/skills/kinetia/SKILL.md) as the first message. The agent can then decide and specify motion, but cannot run the checks, and has to say so.
+**Chat without file access** (ChatGPT, Claude on the web): paste [SKILL.md](https://raw.githubusercontent.com/YoussTech-Gn/Kinetia-Motion/main/skills/kinetia/SKILL.md) as the first message. The agent can then decide and specify motion, but cannot run the checks, and has to say so.
 
 ### Optional: the checks
 
